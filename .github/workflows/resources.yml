@@ -25,3 +25,5 @@ jobs:
         run: python scripts/check_resources.py --require-complete
       - name: Check Python syntax
         run: python -m compileall -q scripts
+      - name: Test collaborator writing records
+        run: python -m unittest discover -s scripts/tests -p test_writing_records.py -v
