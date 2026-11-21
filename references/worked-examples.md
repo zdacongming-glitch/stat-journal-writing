@@ -340,3 +340,105 @@ $$
 修订限定了开放问题，指出给定材料支持的困难；未把“尚无证明”写成“方法已被证明失效”，也没有预告未经建立的解决办法。均值推断的其他结果不因此被否认。
 
 何时应保持不改：Discussion 已准确限定目标、分布类和保证，并指出实际障碍时，保持简洁即可。作者已确认保留或删除的段落按最新要求处理，不因历史草案出现过一段模拟总结就将它恢复。
+
+## W. 先辨认歧义，再决定修改幅度
+
+给定事实（虚构教学场景）：独立 Bernoulli 观测的成功概率为 $p\in(0,1)$，样本比例为 $\widehat p_n$。前句已给出 $\sqrt n(\widehat p_n-p)\to_d N\{0,p(1-p)\}$，当前句解释这个极限分布，没有声称有限样本正态性。
+
+可能有歧义的写法：
+
+> The variance is $p(1-p)$.
+
+最小修订：
+
+> The limiting variance is $p(1-p)$.
+
+上下文支持原意，增加 limiting 只是排除它被理解为样本比例方差的可能性，不应把原句报告为已经发现的统计错误，也不需要增加一段有限样本警告。若原句明确声称 $\operatorname{var}(\widehat p_n)=p(1-p)$，则与给定抽样模型冲突，需要指出缺少因子 $1/n$；两种诊断不能混同。
+
+何时应保持不改：若原句为 “The limiting variance is $p(1-p)$.”，保留即可。已有明确指代的简称也不需要每次增加 limiting；真实的数学错误仍应依据材料纠正。
+
+## X. 将文献差别放在实际比较轴上
+
+给定事实（虚构教学场景）：文献 A 分析样本均值的均方误差，文献 B 分析同一个样本均值的极限分布，二者均考虑独立观测。本文在给定弱依赖条件下建立该样本均值的极限分布；没有引入另一种均值计算程序。A、B 为教学占位符，材料没有提供谁最早研究该估计量的依据。
+
+问题写法：
+
+> A introduced the mean estimator, and B developed a different averaging algorithm. We replace their algorithms with a new procedure for dependent data.
+
+修订：
+
+> A studies the mean squared error of the sample mean, whereas B derives its limiting distribution for independent observations. We establish a limiting distribution for the same estimator under the stated weak-dependence conditions.
+
+区分的是研究目标与条件，未虚构算法变化或首次归属。文献提供一个结果的证据，并不能单独证明该文献最早提出相应方法。
+
+何时应保持不改：上述比较已准确时保留；若另一稿件确实改变了加权规则或抽样程序，且材料明确支持，应说明该真实差别，不能为了统一表述把不同方法写成同一个。已核验来源可复用，不为每次提及 A、B 重新做完整检索。
+
+## Y. 保留覆盖保证的方向与范围
+
+给定事实（虚构教学场景）：在正文条件下，区间 $I_n$ 满足 $\liminf_{n\to\infty}\Pr(\theta\in I_n)\ge0.9$，但没有建立覆盖收敛到 $0.9$。另一种区间 $J_n$ 的覆盖收敛到 $0.9$；没有有限样本覆盖定理或长度排序结果。
+
+问题写法：
+
+> Since $I_n$ can overcover, it is invalid. In contrast, $J_n$ gives exact 90% coverage and is shorter.
+
+修订：
+
+> Under the stated conditions, $I_n$ has asymptotic coverage at least 90%, whereas the coverage of $J_n$ converges to 90%.
+
+修订保留下界保证与渐近名义覆盖的差别，不把可能的保守性写成无效，也没有补造有限样本精确性或区间长度优势。
+
+何时应保持不改：若正文已经明确 asymptotically valid 指上述至少名义水平的保证，可以沿用该简称。若另有定理确立有限样本覆盖或严格的长度比较，则可以准确报告，不因本例而一概降格为渐近或经验结论。
+
+## Z. 给参考程序和诊断变体各自的角色
+
+给定事实（虚构教学场景）：可行程序 F 使用估计的标准误和经验证的自助法临界值，其渐近覆盖已证明。oracle 参考 O 使用未知总体标准误，只用于模拟。诊断变体 D 保留 F 的标准误估计而换成正态临界值，用于研究临界值选择的影响；现有证明没有涉及 D。
+
+问题写法：
+
+> O is an implementable competitor. D inherits F's coverage guarantee because both use the same standard error.
+
+修订：
+
+> O provides an oracle reference using the population standard error. D retains F's estimated standard error and substitutes normal critical values to examine the effect of this choice.
+
+在作者说明中指出 D 的覆盖保证没有给定依据；正文不必为每个对照附加一串尚未证明的性质。共同使用一个方差估计不能替代对完整区间构造的验证。
+
+何时应保持不改：角色和信息来源已明确、文字只描述这一受控比较时保持不改。oracle 参考仍可揭示估计标准误带来的影响；若给定结果确实覆盖 D，则可以引用该结果说明保证。
+
+## AA. 让汇总和归因对应实际观测
+
+给定事实（虚构教学场景）：两种区间 A、B 的估计总覆盖均为 90%；对应两侧漏覆盖率分别为 A 的 1% 与 9%、B 的 4% 与 6%。两种构造同时改变标准误和临界值，没有隔离因素的对照。长度指标定义为跨重复的平均长度之比，报告为 1.08；没有提供配对差值的 Monte Carlo 误差或等价性分析。
+
+问题写法：
+
+> Both tails are calibrated, and the procedures are equivalent. The mean replicate-wise length ratio is 1.08, showing that the standard-error correction alone explains the difference.
+
+修订：
+
+> Estimated coverage is 90% for both procedures. The two miss rates are 1% and 9% for A and 4% and 6% for B. The ratio of their mean lengths is 1.08.
+
+总覆盖相同不能推出两侧各自校准或程序等价；同时改变两个因素也不能定位唯一机制。平均长度之比不是逐次长度比的平均。若需判断差异是否被模拟分辨，应向作者索取与比较量及配对设计相符的不确定性信息，不从两个单独误差条补造结论。
+
+何时应保持不改：如果正文已准确定义汇总量，当前句仅报告其数值，可直接沿用简称。若受控实验只改变一个因素且材料支持相应归因，或给出合适的等价性依据，应保留有依据的结论，不自动删成无解释的数字清单。
+
+## AB. 根据有限样本构造命名和解释调整
+
+给定事实（虚构教学场景）：两组已定义的非零向量 $a,b\in\mathbb R^m$ 给出未中心化量
+
+$$
+c=\frac{\sum_{j=1}^m a_jb_j}{\sqrt{\sum_{j=1}^m a_j^2}\sqrt{\sum_{j=1}^m b_j^2}}.
+$$
+
+程序只在计算校准函数 $h$ 时使用 $\widetilde c=\min(0.8,\max(-0.8,c))$，不改变估计量 $\widehat\theta$；这些事实来自给定公式，本例没有提供实现代码。
+
+问题写法：
+
+> We compute the sample correlation and truncate the estimator to stabilize it. This description has been checked against the implementation.
+
+修订：
+
+> We compute the normalized uncentered cross-product $c$ and evaluate $h$ at $\widetilde c=\min(0.8,\max(-0.8,c))$.
+
+修订指明调整作用于校准输入，保留原公式与操作位置；没有将未中心化量命名为样本相关系数，也没有声称读过未提供的代码。若后续取得代码发现不一致，应说明差异并请作者核实，不能在润色时默改公式或实现。
+
+何时应保持不改：原文已准确说明对象与调整位置时保留。若向量确已分别按样本均值中心化且范数非零，该比值可以是样本相关系数；须依据实际定义判断，不能把 correlation 设为禁词。
