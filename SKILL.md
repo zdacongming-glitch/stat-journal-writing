@@ -2,7 +2,7 @@
 name: stat-journal-writing
 description: "面向 JASA、JRSS Series B、The Annals of Statistics 和 Biometrika 的统计论文起草、结构改写与英文润色。依据经典论文全文和期刊—方向—文章类型档案，核验术语，独立无损删改，接入统一去水印，并维护可复用写作资料。"
 metadata:
-  version: "2.5.0"
+  version: "2.6.0"
 ---
 
 # 统计学四大期刊写作
@@ -33,6 +33,7 @@ JASA 的 Theory and Methods 与 Applications and Case Studies 分开；综述、
 | 开启社区协作、贡献 PR 或更新安装 | [community-contributions.md](references/community-contributions.md) |
 | 无损删改后的终稿处理 | [final-cleanup.md](references/final-cleanup.md) |
 | 实际改写示范 | [worked-examples.md](references/worked-examples.md) |
+| 防御性尾句、跨段重复及扫描验收 | [defensive-prose.md](references/defensive-prose.md) |
 | 记录问题、设置身份或关闭记录 | [writing-records.md](references/writing-records.md) |
 
 完整材料见[四刊文献索引](references/journals/index.md)。只读取当前期刊指南、匹配的 `topics/<topic-id>/profile.md`、需要的章节和术语；按论文 ID 打开相关阅读卡。不要默认加载百篇笔记。旧版官方要求摘要仍在 [jasa.md](references/jasa.md)、[jrss-b.md](references/jrss-b.md)、[aos.md](references/aos.md)、[biometrika.md](references/biometrika.md)，涉及现行投稿规则时重新核查原始来源。
@@ -73,6 +74,8 @@ JASA 的 Theory and Methods 与 Applications and Case Studies 分开；综述、
 
 重复检查覆盖文字、公式与记号定义。简单等式若无新增信息、推导作用或后续引用依赖，可连同引导句删除；有作用的恒等式和实质条件应保留。
 
+先准确陈述当前结果，再判断读者是否还需要边界说明。内部核验不自动成为正文内容。跨段检查同一边界是否已经由对象、条件和结论限定；优先检查段末一至两句，必要限定可融入主语、对象名称或条件从句。删尾句前先修正过宽的主句，不扩大结论。负面结果、真实失败、有依据的技术优势和必要披露按其作用保留；普通工作流自我辩护移出正文。删除后可以直接结束，不补正面套话或把整串免责移到 Discussion。细则及按需示例见 [defensive-prose.md](references/defensive-prose.md)。
+
 另查“不是……而是……”、`not ... but`、`rather than`、`however`、`unlike` 等比较表达。只有提供真实比较、反例、权衡或纠正相关预期时保留。能直接表达的判断直接写。词语扫描仅作定位，不机械禁用转折。
 
 不设压缩比例、句长、转折数量或词汇黑名单。保留准确第一人称和有用长句；已经成熟的文字少改。
@@ -82,6 +85,8 @@ JASA 的 Theory and Methods 与 Applications and Case Studies 分开；综述、
 无损删改后，按 [final-cleanup.md](references/final-cleanup.md) 调用本地 `watermarks-remover`（统一去水印）：读取其 prose 路由，做一次忠实的自然语言整理；文件输出另运行检查及保守 Unicode 清理，保留独立输出副本。清理不能恢复刚删除的赘述；无相关问题时不强行改写。
 
 清理后分两遍终验，普通任务由当前执行者完成，不要求另启子代理：
+
+段落级及以上编辑默认用 `scripts/check_defensive_prose.py` 辅助定位。局部一至三段采用轻量模式：清理后扫描选定范围、语义复核，无强制审阅账本。四段及以上、整节或跨节重写、全文定稿及投稿前终审采用严格模式：初扫、改写与清理、终扫，仅对 Tier 1 候选记录处置并验证；Tier 2 仅供参考。纯拼写或标点修正免扫。工具不可用时人工完成等价检查并如实说明；工具通过不代表语义正确，也不以候选清零为目标。命令、范围和复用机制按 [扫描协议](references/defensive-prose.md) 执行。
 
 1. **读者检验**：只读新稿和稿内定义，不借助原句及聊天解释，检查对象、句间联系、条件和结论能否辨认。这不等于隔离上下文测试，也不把检查答案逐项写进正文。
 2. **忠实性复核**：再对照原稿与事实材料，核对目标量、量词、假设、随机性、概率方式、收敛阶、固定或增长维度、有限样本或渐近、条件或边际、算法版本、比较对象和实验范围，以及数字、术语、必要公式、标签和引用键。比较主张另查来源归属、保证强度、汇总及归因；构造另查中心化、分母、尺度与调整位置。发现实质问题时说明，不偷偷改定理或增补假设。合法删除冗余式不等于丢失科学内容，但必要信息和引用依赖必须完整。

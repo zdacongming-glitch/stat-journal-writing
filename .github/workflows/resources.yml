@@ -27,3 +27,5 @@ jobs:
         run: python -m compileall -q scripts
       - name: Test collaborator writing records
         run: python -m unittest discover -s scripts/tests -p test_writing_records.py -v
+      - name: Test defensive prose triage and review
+        run: python -m unittest discover -s scripts/tests -p test_defensive_prose.py -v
