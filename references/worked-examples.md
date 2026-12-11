@@ -2,7 +2,7 @@
 
 以下均为原创演示。给定事实是示例输入，不是文献原句或实际研究结果；不能移植其中的结论和编号到真实稿件。示例用于判断具体改法，不作固定句式模板。
 
-按问题选择示例，不默认阅读全文：局部赘述与虚设对立看 A–D；正文条件及补充材料看 F、M；对象、推导和标题看 K–P；上下文补充及引言、Discussion 看 Q–V；比较与构造看 W–AB。跨段重复、技术性否定、边界前移和审计痕迹看另一文件的 [AC–AF](defensive-prose-examples.md)。A–AB 保留各自局部判断用途，不重复承担全文审阅流程。
+按问题选择示例，不默认阅读全文：局部赘述与虚设对立看 A–D；正文条件及补充材料看 F、M；对象、推导和标题看 K–P；上下文补充及引言、Discussion 看 Q–V；比较与构造看 W–AB，其中 X 含同一来源的分句归属，AA 含结论尚未分辨时的结果解释。方法回应前例、核心保证在正文的位置、压缩后的证明收尾分别看 AG、AH、AI。跨段重复、技术性否定、边界前移和审计痕迹看另一文件的 [AC–AF](defensive-prose-examples.md)。A–AB 保留各自局部判断用途，不重复承担全文审阅流程。
 
 ## A. 无损删除同义复述
 
@@ -375,6 +375,16 @@ $$
 
 何时应保持不改：上述比较已准确时保留；若另一稿件确实改变了加权规则或抽样程序，且材料明确支持，应说明该真实差别，不能为了统一表述把不同方法写成同一个。已核验来源可复用，不为每次提及 A、B 重新做完整检索。
 
+**同一来源的几项判断。** 虚构文献 C 的定理在独立观测下证明一个位置估计量一致。其 40 个观测的模拟中，估计量呈右偏。讨论提出能否将一致性推广到短程依赖数据。
+
+> C proves consistency, small-sample skewness and consistency under short-range dependence.
+
+三个谓语分别对应给定文献的定理、模拟与讨论。
+
+> C establishes consistency for independent observations, observes right skew in simulations with 40 observations, and asks whether consistency extends to short-range dependence.
+
+若原稿已经这样归属，保留这个复合句及其引用。短程依赖是前作提出的问题，小样本偏态有明确的模拟场景。
+
 ## Y. 保留覆盖保证的方向与范围
 
 给定事实（虚构教学场景）：在正文条件下，区间 $I_n$ 满足 $\liminf_{n\to\infty}\Pr(\theta\in I_n)\ge0.9$，但没有建立覆盖收敛到 $0.9$。另一种区间 $J_n$ 的覆盖收敛到 $0.9$；没有有限样本覆盖定理或长度排序结果。
@@ -423,6 +433,16 @@ $$
 
 何时应保持不改：如果正文已准确定义汇总量，当前句仅报告其数值，可直接沿用简称。若受控实验只改变一个因素且材料支持相应归因，或给出合适的等价性依据，应保留有依据的结论，不自动删成无解释的数字清单。
 
+**结果尚未分出方向。** 两台仪器的平均读数差定义为新仪器减旧仪器，单位相同。预先关注的是读数至少上升 1 个单位。单项比较的 95% 置信区间为 $[-1.6,0.4]$。
+
+> The difference was not statistically significant.
+
+区间的上端点可以回答预先提出的幅度问题。
+
+> The 95% confidence interval for the mean change was $[-1.6,0.4]$ units. Its upper endpoint rules out the prespecified increase of 1 unit or more, while changes in either direction remain compatible with the data.
+
+原文已写明方向、区间和排除的幅度时保持原文。若区间也包含所关心的上升幅度，直接报告仍相容的变化。等效性需要相应的依据。
+
 ## AB. 根据有限样本构造命名和解释调整
 
 给定事实（虚构教学场景）：两组已定义的非零向量 $a,b\in\mathbb R^m$ 给出未中心化量
@@ -444,3 +464,47 @@ $$
 修订指明调整作用于校准输入，保留原公式与操作位置；没有将未中心化量命名为样本相关系数，也没有声称读过未提供的代码。若后续取得代码发现不一致，应说明差异并请作者核实，不能在润色时默改公式或实现。
 
 何时应保持不改：原文已准确说明对象与调整位置时保留。若向量确已分别按样本均值中心化且范数非零，该比值可以是样本相关系数；须依据实际定义判断，不能把 correlation 设为禁词。
+
+## AG. 让新方法回应开头的困难
+
+开头用两个班级说明等权平均的问题。两个班分别有 12、36 名学生，平均成绩为 80、68 分。目标是全部 48 名已观测学生的平均成绩。方法节给出以班级人数为权重的平均公式，实践段讨论只有班级汇总时怎样计算。
+
+> We use class size as the weight. We now turn to the general formula.
+>
+> In practice, weighting requires suitable information.
+
+在同一批学生的数据上比较两个均值，读者便能看出加权的作用和计算所需的信息。
+
+> Weighting by class size gives 71 in the opening example, the mean across all 48 pupils. Giving the two classes equal weight gives 74.
+>
+> The calculation requires the class size and mean score for each class.
+
+若相邻表格已经将 71 标为全体学生均值、将 74 标为等权班级均值，且正文已点明该公式对应表中的哪一列，可直接展开后续构造。没有前例的稿件也可以从清楚的目标和方法起笔。
+
+## AH. 在正文陈述摘要承诺的保证
+
+在一个预先指定的时点，给定设计下的四个测站均值区间具有渐近同时覆盖，联合覆盖概率趋于 0.95。补充定理 S4 给出证明，另一个附录结果讨论测量误差界。论文的主要贡献是四站均值的区间推断。
+
+> **Abstract.** Our bands cover the four trajectories over time.
+>
+> **Results.** The four intervals are constructed as above. See Supplementary Theorem S4.
+
+固定时点和测站集合决定了这里的联合覆盖事件。
+
+> **Abstract.** At a prespecified time the intervals give simultaneous 95% asymptotic coverage of the four station means under the stated design.
+>
+> **Results.** At that time, the probability that all four intervals contain their respective station means tends to 0.95 under the stated design. Supplementary Theorem S4 gives the proof.
+
+若正文已有这项准确陈述，保留原来的散文、公式或定理形式。测量误差界可以留在补充材料。读者应能在正文确定哪个时点固定、联合事件包含哪些测站。
+
+## AI. 保留压缩后推出结论所需的一步
+
+设 $q$ 是分布函数 $F$ 的 $p$ 分位数，$\widehat q_n$ 是经验分布函数 $F_n$ 的相应分位数。对每个 $\varepsilon>0$，有 $F(q-\varepsilon)<p<F(q+\varepsilon)$，且经验分布函数在这两个端点依概率收敛到相应的总体值。证明要求 $\widehat q_n\to_p q$。
+
+> Consistency follows from monotonicity.
+
+端点处的收敛把经验分位数夹在目标分位数两侧。
+
+> For each $\varepsilon>0$, convergence at the endpoints gives $F_n(q-\varepsilon)<p<F_n(q+\varepsilon)$ with probability tending to one. On this event $q-\varepsilon<\widehat q_n\le q+\varepsilon$, which proves consistency.
+
+若上一行已经给出高概率的两端关系，紧接一句 “The definition of the empirical quantile then places it within $\varepsilon$ of $q$.” 即可。压缩前后的条件与所推结论相同，不需要再引入一致收敛定理。
